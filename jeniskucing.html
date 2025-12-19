@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jenis Jenis Kucing</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300;400&display=swap');
+
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+   body {
+      font-family: 'Poppins', sans-serif;
+      background: #fff9fb;
+      color: #6e5b63;
+      scroll-behavior: smooth;
+      padding-top: 100px;
+      overflow-x: hidden;
+    }
+
+    nav {
+      width: 100%;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      z-index: 20;
+      transition: 0.4s ease;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+    }
+
+    nav.scrolled {
+      background: #ffe0e8;
+      border-bottom: 2px solid #f7c3cf;
+    }
+
+    nav h2 {
+      font-family: 'Playfair Display', serif;
+      color: #d67595;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul li { position: relative; }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #8b5d74;
+      font-size: 1rem;
+      padding: 0.4rem 0.6rem;
+      border-radius: 8px;
+      transition: 0.3s;
+      display: block;
+    }
+
+    nav ul li a:hover {
+      background: #ffd3df;
+      color: #d86b9a;
+    }
+
+    nav ul li .dropdown {
+      position: absolute;
+      top: 48px;
+      left: 0;
+      width: 160px;
+      background: #ffe8f1;
+      border-radius: 12px;
+      border: 1px solid #f7c3cf;
+      padding: 0.6rem 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: 0.35s ease;
+      z-index: 20;
+    }
+
+    nav ul li:hover .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .cat-wrapper {
+      max-width: 1150px;
+      margin: auto;
+      padding: 3rem 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 2.2rem;
+
+      background: #ffffff;
+      border-radius: 48px;
+      box-shadow: 0 25px 50px rgba(214, 117, 149, 0.15);
+    }
+
+    .cat-wrapper::before {
+      content: "🐾";
+      position: absolute;
+      font-size: 5rem;
+      opacity: 0.08;
+      top: 40px;
+      left: 40px;
+    }
+
+    .cat-wrapper::after {
+      content: "🐱";
+      position: absolute;
+      font-size: 4rem;
+      opacity: 0.06;
+      bottom: 30px;
+      right: 50px;
+    }
+    .cat-wrapper {
+      position: relative;
+    }
+    .cat-card:nth-child(odd) {
+      background: #fff6fa;
+    }
+
+    .cat-card:nth-child(even) {
+      background: #ffffff;
+    }
+
+    .cat-card {
+      background: #ffffffb6;
+      padding: 1rem;
+      border-radius: 18px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: 0.3s;
+      backdrop-filter: blur(5px);
+    }
+
+    .cat-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+    }
+
+    .cat-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 1rem;
+    }
+
+    .cat-card h3 {
+      font-family: 'Playfair Display', serif;
+      color: #d67595;
+      margin-bottom: 0.7rem;
+    }
+
+    .cat-card p {
+      font-size: 0.95rem;
+      color: #7a626b;
+      line-height: 1.6;
+    }
+
+    .top-shape {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 380px;
+      background: #ffe1ec;
+      border-bottom-left-radius: 65% 30%;
+      border-bottom-right-radius: 65% 30%;
+      z-index: -1;
+    }
+
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #ffe0e8;
+      color: #8b5d74;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top-shape"></div>
+
+  <nav id="navbar">
+    <h2>🐾 Dunia Kucing</h2>
+
+    <ul>
+      <li><a href="mainpage.html">Beranda</a></li>
+
+      <li class="menu-item">
+        <a href="jeniskucing.html">Jenis Kucing</a>
+      </li>
+
+      <li class="menu-item">
+        <a href="#">Artikel ▾</a>
+        <div class="dropdown">
+          <a href="perawatan.html">Perawatan</a>
+          <a href="makanan.html">Makanan</a>
+          <a href="kesehatan.html">Kesehatan</a>
+        </div>
+      </li>
+
+      <li><a href="About me.html">About me</a></li>
+    </ul>
+  </nav>
+
+  <!-- TITLE -->
+  <h1 style="text-align:center; margin-bottom: 2rem; color:#d67595; font-family:'Playfair Display', serif;">
+    Jenis-Jenis Ras Kucing
+  </h1>
+
+  <!-- CAT CARDS -->
+  <div class="cat-wrapper">
+    <!-- 1 Siamese -->
+    <div class="cat-card">
+      <img src="gambar/kucing siam.webp">
+      <h3>Kucing Siam (Siamese)</h3>
+      <p>
+        Kucing Siam dikenal dengan tubuhnya yang ramping, elegan, mata biru menyala, serta warna poin gelap
+        di telinga, wajah, kaki, dan ekor. Mereka sangat vokal, suka “ngobrol” dengan pemiliknya, penuh rasa
+        ingin tahu, dan sangat dekat dengan manusia. Sifatnya aktif, cerdas, dan selalu ingin terlibat dalam
+        kegiatan di sekelilingnya.
+      </p>
+    </div>
+
+    <!-- 2 British Shorthair -->
+    <div class="cat-card">
+      <img src="gambar/british shorthair.avif">
+      <h3>British Shorthair</h3>
+      <p>
+        Memiliki pipi chubby yang ikonik, bulu super tebal seperti plush, dan tubuh bulat gempal yang menggemaskan.
+        Temperamennya sangat kalem, penyayang, dan tidak terlalu clingy. Mereka tipe kucing penurut, cocok untuk
+        keluarga dan pemilik yang ingin kucing yang tenang dan manis.
+      </p>
+    </div>
+
+    <!-- 3 Maine Coon -->
+    <div class="cat-card">
+      <img src="gambar/mainecoon.webp">
+      <h3>Maine Coon</h3>
+      <p>
+        Salah satu ras kucing terbesar di dunia. Telinganya tinggi dengan ujung berbulu seperti lynx.
+        Bulu tebal, tubuh kuat, tapi sifatnya sangat lembut dan ramah. Maine Coon dikenal pintar, mudah
+        dilatih, dan suka bermain air. Cocok sebagai sahabat keluarga.
+      </p>
+    </div>
+
+    <!-- 4 Persia -->
+    <div class="cat-card">
+      <img src="gambar/kucing persia.jpeg">
+      <h3>Persia</h3>
+      <p>
+        Wajah bulat pipi tembem, hidung pesek, dan bulu panjang yang super lembut membuat Persia terlihat
+        sangat elegan. Mereka memiliki sifat calm, lembut, dan suka suasana tenang. Ideal untuk pemilik
+        yang ingin kucing penuh ketenangan dan keanggunan.
+      </p>
+    </div>
+
+    <!-- 5 Ragdoll -->
+    <div class="cat-card">
+      <img src="gambar/kucing ragdoll.jpg">
+      <h3>Ragdoll</h3>
+      <p>
+        Ragdoll terkenal karena tubuhnya akan melemas saat digendong. Bulu semi-longhair yang halus,
+        mata biru cerah, dan sifatnya yang penyayang membuatnya menjadi kucing rumahan yang sangat manja.
+        Mereka suka mengikuti pemilik kemanapun dengan sikap yang lembut.
+      </p>
+    </div>
+
+    <!-- 6 Sphynx -->
+    <div class="cat-card">
+      <img src="gambar/kucing sphynx.avif">
+      <h3>Sphynx</h3>
+      <p>
+        Tidak berbulu, kulit berlipat, dan tubuh hangat seperti termos hidup. Sphynx sangat ramah,
+        super manja, dan haus perhatian. Mereka suka duduk di pangkuan, mencari kehangatan, dan
+        memiliki kepribadian penuh energi dan humor.
+      </p>
+    </div>
+
+    <!-- 7 American Shorthair -->
+    <div class="cat-card">
+      <img src="gambar/american shorthaid.webp">
+      <h3>American Shorthair</h3>
+      <p>
+        Memiliki bulu pendek kuat dengan pola tabby yang sangat dikenal. Tubuh berotot dan sifatnya aktif,
+        ceria, dan gampang beradaptasi. Cocok untuk keluarga, termasuk yang punya anak karena sifatnya ramah
+        dan tidak mudah stres.
+      </p>
+    </div>
+
+    <!-- 8 Abyssinian -->
+    <div class="cat-card">
+      <img src="gambar/abisinia.jpeg">
+      <h3>Abisinia (Abyssinian)</h3>
+      <p>
+        Dikenal sebagai salah satu ras paling aktif dan cerdas. Bulu “ticked” membuat warnanya unik.
+        Tubuh ramping dan sangat lincah. Mereka suka eksplorasi, memanjat, dan selalu ingin tahu
+        tentang lingkungan sekitar.
+      </p>
+    </div>
+
+    <!-- 9 Burmese -->
+    <div class="cat-card">
+      <img src="gambar/burma.jpg">
+      <h3>Burma (Burmese)</h3>
+      <p>
+        Bulu coklat keemasan yang halus, mata bulat besar, dan tubuh kecil namun padat berotot.
+        Burmese memiliki sifat manis, lembut, dan sangat dekat dengan manusia. Mereka senang berada
+        di pangkuan dan mencari kehangatan dari pemiliknya.
+      </p>
+    </div>
+
+    <!-- 10 Scottish Fold -->
+    <div class="cat-card">
+      <img src="gambar/scottish.webp">
+      <h3>Scottish Fold</h3>
+      <p>
+        Ciri khas utamanya kuping yang melipat ke depan. Wajah bulat dengan ekspresi lembut membuatnya
+        tampak seperti boneka hidup. Sifatnya tenang, penyayang, dan suka berada dekat dengan manusia.
+      </p>
+    </div>
+
+    <!-- 11 Birman -->
+    <div class="cat-card">
+      <img src="gambar/birman.jpg">
+      <h3>Birman</h3>
+      <p>
+        Mata biru cerah, bulu semi-longhair lembut, dan ‘sarung tangan’ putih di kaki. Birman memiliki
+        temperamen manis, ramah, dan sangat cocok dijadikan sahabat rumahan yang tenang dan penuh kasih.
+      </p>
+    </div>
+
+    <!-- 12 Bombay -->
+    <div class="cat-card">
+      <img src="gambar/bombay.jpg">
+      <h3>Bombay</h3>
+      <p>
+        Bulu hitam pekat mengilap yang terlihat seperti satin, ditambah mata emas terang membuatnya
+        tampak seperti panther mini. Sifatnya manja, percaya diri, dan suka berada di pangkuan pemiliknya.
+      </p>
+    </div>
+
+    <!-- 13 Siberia -->
+    <div class="cat-card">
+      <img src="gambar/siberia.jpeg">
+      <h3>Siberia</h3>
+      <p>
+        Bulu tiga lapis yang sangat tebal membuatnya tahan cuaca dingin ekstrem. Siberia adalah kucing
+        yang ramah, aktif, dan pintar. Mereka juga dikenal sebagai ras yang relatif hypoallergenic.
+      </p>
+    </div>
+
+    <!-- 14 Russian Blue -->
+    <div class="cat-card">
+      <img src="gambar/russian blue.webp">
+      <h3>Russian Blue</h3>
+      <p>
+        Bulu abu-abu perak lembut yang berkilau, mata hijau cerah, dan sifat yang sangat elegan. Russian
+        Blue dikenal tenang, sedikit pemalu pada orang baru, namun sangat setia dengan pemiliknya.
+      </p>
+    </div>
+
+    <!-- 15 Norwegian Forest -->
+    <div class="cat-card">
+      <img src="gambar/norwegian forest.jpg">
+      <h3>Norwegian Forest Cat</h3>
+      <p>
+        Tubuh besar, kuat, dengan bulu panjang tahan dingin. Wajahnya tegas seperti raja hutan.
+        Mereka suka memanjat, aktif, dan sangat penyayang pada orang yang ia percaya.
+      </p>
+    </div>
+
+    <!-- 16 Munchkin -->
+    <div class="cat-card">
+      <img src="gambar/munchkin.jpg">
+      <h3>Munchkin</h3>
+      <p>
+        Dikenal dengan kaki pendek lucu mereka. Walaupun kecil, Munchkin aktif, ceria, dan playful.
+        Mereka sangat friendly terhadap manusia dan hewan lainnya, membuatnya jadi kucing keluarga
+        yang sempurna.
+      </p>
+    </div>
+
+    <!-- 17 Anggora -->
+    <div class="cat-card">
+      <img src="gambar/anggora.jpg">
+      <h3>Anggora</h3>
+      <p>
+        Bulu panjang lembut, tubuh ramping, dan gerakan elegan. Anggora cerdas, sangat aktif,
+        dan suka bermain. Mereka juga sangat setia pada pemilik yang mereka percaya.
+      </p>
+    </div>
+
+    <!-- 18 Himalaya -->
+    <div class="cat-card">
+      <img src="gambar/himalaya.jpg">
+      <h3>Himalaya</h3>
+      <p>
+        Perpaduan antara Persia dan Siam menghasilkan Himalaya: bulu panjang lembut dengan warna poin
+        dan mata biru cerah. Sifatnya calm, gentle, dan sangat penyayang. Cocok jadi teman peluk sepanjang hari.
+      </p>
+    </div>
+
+  </div>
+
+  <footer>© 2025 Dunia Kucing</footer>
+
+  <script>
+    const navbar = document.getElementById("navbar");
+    window.addEventListener("scroll", () => {
+      navbar.classList.toggle("scrolled", window.scrollY > 40);
+    });
+  </script>
+
+</body>
+</html>

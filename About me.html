@@ -1,0 +1,468 @@
+<!-- Updated Responsive About Me Page with Improved Portrait Video Layout -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Me - Dunia Kucing Imut</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300;400&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom right, #ffe8ef, #fff8f9);
+    color: #6e5b63;
+    scroll-behavior: smooth;
+}
+
+nav {
+    width: 100%;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    z-index: 20;
+    transition: 0.4s ease;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+}
+
+nav.scrolled {
+    background: #ffe0e8;
+    border-bottom: 2px solid #f7c3cf;
+    backdrop-filter: blur(0px);
+}
+
+nav h2 {
+    font-family: 'Playfair Display', serif;
+    color: #d67595;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+nav ul li {
+    position: relative;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #8b5d74;
+    font-size: 1rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    background: #ffd3df;
+    color: #d86b9a;
+}
+
+nav ul li .dropdown {
+    position: absolute;
+    top: 48px;
+    left: 0;
+    width: 160px;
+    background: #ffe8f1;
+    border-radius: 12px;
+    border: 1px solid #f7c3cf;
+    padding: 0.6rem 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: 0.35s ease;
+}
+
+nav ul li:hover .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+nav ul li .dropdown a {
+    display: block;
+    padding: 0.6rem 1rem;
+    color: #8b5d74;
+}
+
+.header-section {
+  padding: 7rem 2rem 3rem;
+  text-align: center;
+  position: relative;
+}
+
+.header-section::before {
+  content: "";
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  height: 320px;
+  background: #ffe1ec;
+  border-radius: 0 0 60% 60%;
+  z-index: -1;
+}
+
+.header-section h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    color: #d67595;
+    margin-bottom: 1rem;
+}
+
+.header-section p {
+    max-width: 720px;
+    margin: auto;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #7a626b;
+}
+
+.video-section {
+    padding: 3rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    max-width: 900px;
+    margin: auto;
+}
+
+.video-card {
+  display: flex;
+  gap: 1.8rem;
+  background: #ffffff;
+  padding: 1.8rem;
+  border-radius: 26px;
+  box-shadow: 0 18px 36px rgba(214, 117, 149, 0.18);
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.video-card::before {
+  content: "🐾";
+  position: absolute;
+  font-size: 4rem;
+  opacity: 0.08;
+  top: -10px;
+  right: 20px;
+}
+.video-card:hover {
+  transform: translateY(-8px);
+  transition: 0.35s ease;
+}
+
+.video-wrapper {
+    width: 260px;
+    max-width: 40%;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.video-wrapper video {
+  width: 100%;
+  border-radius: 18px;
+  object-fit: cover;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.video-text {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.video-text h3 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 0.6rem;
+    color: #d46a90;
+}
+
+.video-text p {
+    color: #6e5b63;
+    line-height: 1.6;
+}
+.social-wrapper {
+    text-align: center;
+    margin-top: 3.5rem;
+    padding-bottom: 2rem;
+}
+
+.social-wrapper p {
+    color: #8b5d74;
+    font-size: 1rem;
+    margin-bottom: 0.7rem;
+    font-style: italic;
+}
+
+.social-section img {
+    width: 40px;
+    margin: 0 0.8rem;
+    transition: 0.3s;
+}
+
+.social-section img:hover {
+    transform: scale(1.15);
+}
+/* CONTACT US */
+.contact-section {
+    max-width: 720px;
+    margin: 3rem auto 4rem;
+    background: #ffffff;
+    padding: 2.5rem 2rem;
+    border-radius: 28px;
+    box-shadow: 0 20px 40px rgba(214, 117, 149, 0.2);
+    text-align: center;
+}
+
+.contact-section h2 {
+    font-family: 'Playfair Display', serif;
+    color: #d67595;
+    margin-bottom: 0.6rem;
+}
+
+.contact-section p {
+    color: #8b5d74;
+    font-size: 0.95rem;
+    margin-bottom: 1.6rem;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 0.9rem 1rem;
+    border-radius: 14px;
+    border: 1px solid #f3c0d0;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.contact-form textarea {
+    resize: none;
+    min-height: 120px;
+}
+
+.contact-form button {
+    margin-top: 0.8rem;
+    padding: 0.9rem;
+    border-radius: 18px;
+    border: none;
+    background: #f7a7c0;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact-form button:hover {
+    background: #ec8fb0;
+}
+
+footer {
+    text-align: center;
+    padding: 1rem;
+    background: #ffe0e8;
+    color: #8b5d74;
+    margin-top: 2rem;
+}
+
+@media (max-width: 720px) {
+    .video-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .video-wrapper {
+        width: 100%;
+        max-width: 70%;
+        margin: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav id="navbar">
+    <h2>🐾 Dunia Kucing</h2>
+    <ul>
+        <li><a href="mainpage.html">Beranda</a></li>
+        <li><a href="jeniskucing.html">Jenis Kucing</a></li>
+
+        <li class="menu-item">
+            <a href="#">Artikel ▾</a>
+            <div class="dropdown">
+                <a href="perawatan.html">Perawatan</a>
+                <a href="makanan.html">Makanan</a>
+                <a href="kesehatan.html">Kesehatan</a>
+            </div>
+        </li>
+
+        <li><a href="About me.html">About Me</a></li>
+    </ul>
+</nav>
+
+<!-- HEADER -->
+<section class="header-section">
+  <h1>Tentang Aku</h1>
+  <p>
+    Haii, aku Vinna ♡  
+    Aku adalah seseorang yang sangat menyukai kucing, bukan cuma karena mereka lucu,
+    tapi karena kehadiran mereka selalu berhasil bikin suasana jadi lebih tenang.
+    Di sela-sela hari yang kadang melelahkan, kucing itu seperti pengingat kecil
+    untuk berhenti sebentar dan menikmati hal-hal sederhana.
+    <br><br>
+    Website ini aku buat sebagai tempat berbagi hal-hal yang aku suka tentang kucing,
+    mulai dari jenis, kebiasaan, sampai momen kecil yang aku temui sehari-hari.
+    Semoga saat kamu membaca dan menjelajah halaman ini, kamu bisa ikut merasakan
+    rasa nyaman yang sama seperti yang aku rasakan.
+  </p>
+</section>
+
+
+<!-- VIDEO DOCUMENTATION -->
+<section class="video-section">
+
+    <div class="video-card">
+        <div class="video-wrapper">
+            <video controls>
+                <source src="video/sama ajijah.mp4" type="video/mp4">
+            </video>
+        </div>
+       <div class="video-text">
+        <h3>Moment Santai</h3>
+        <p>
+            Waktu itu aku lagi bareng temanku, suasananya santai banget,
+            sampai tiba-tiba ada seekor kucing datang dengan percaya diri.
+            Tanpa ragu, temanku langsung mengelusnya, dan suasana jadi
+            makin hangat. Momen kecil, tapi bikin senyum.
+        </p>
+</div>
+
+    </div>
+
+    <div class="video-card">
+        <div class="video-wrapper">
+            <video controls>
+                <source src="video/dikampus.mp4" type="video/mp4">
+            </video>
+        </div>
+       <div class="video-text">
+        <h3>Ketemu Kucing di Kampus</h3>
+        <p>
+            Lagi fokus belajar di area kampus, tiba-tiba ada kucing datang
+            menghampiri. Ekspresinya kelihatan galak, tapi entah kenapa
+            aku merasa dia cuma lagi menjaga jarak. Di balik tatapan itu,
+            aku yakin dia sebenarnya kucing yang baik.
+        </p>
+        </div>
+
+    </div>
+
+    <div class="video-card">
+        <div class="video-wrapper">
+            <video controls>
+                <source src="video/tootless.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="video-text">
+        <h3>Toothless!</h3>
+        <p>
+            Saat hangout bareng teman-teman, ada seekor kucing datang
+            dengan ekspresi dan warna yang langsung bikin aku kepikiran
+            Toothless dari film <i>How To Train Your Dragon</i>.
+            Sejak itu, kami langsung manggil dia Toothless.
+        </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SOCIAL -->
+<div class="social-wrapper">
+    <p>Mau tau lebih banyak tentang aku? Mampir sini ya ♡</p>
+
+    <div class="social-section">
+        <a href="https://www.instagram.com/vinna.y_/" target="_blank">
+            <img src="gambar/Instagram_icon.png" alt="Instagram">
+        </a>
+        <a href="https://open.spotify.com/user/31dzkz6zstp532xk3lvw7mhp744a" target="_blank">
+            <img src="gambar/51rttY7a+9L.png" alt="Spotify">
+        </a>
+    </div>
+</div>
+<!-- CONTACT US -->
+<section class="contact-section">
+    <h2>Contact Me</h2>
+    <p>
+        Punya cerita, pertanyaan, atau sekadar mau say hi?  
+        Tulis di sini ya, aku bakal senang bacanya ♡
+    </p>
+
+    <form class="contact-form" id="contact-form">
+        <input type="text" name="name" placeholder="Nama kamu" required>
+        <input type="email" name="email" placeholder="Email kamu" required>
+        <textarea name="message" placeholder="Tulis pesan kamu di sini..." required></textarea>
+        <button type="submit">Kirim Pesan ♡</button>
+    </form>
+</section>
+
+<footer>© 2025 Dunia Kucing</footer>
+
+<script>
+    const navbar = document.getElementById("navbar");
+    window.addEventListener("scroll", () => {
+        if (window.scrollY > 40) navbar.classList.add("scrolled");
+        else navbar.classList.remove("scrolled");
+    });
+    </script>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+    (function(){
+        emailjs.init("05RCO3QBlFTwXUSur"); 
+    })();
+
+    document.getElementById("contact-form").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        emailjs.sendForm(
+            "service_rfdjg1q",
+            "template_du1j7gr",
+            this
+        ).then(function() {
+            alert("Pesan kamu berhasil terkirim ♡");
+            document.getElementById("contact-form").reset();
+        }, function(error) {
+            alert("Oops, pesan gagal terkirim 😢");
+            console.log(error);
+        });
+    });
+    </script>
+
+
+</body>
+</html>

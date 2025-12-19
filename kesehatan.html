@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perawatan Kucing - Dunia Kucing Imut</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300;400&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #ffe8ef, #fff8f9);
+      color: #6e5b63;
+      scroll-behavior: smooth;
+    }
+
+    /* === GENERAL PAGE WIDTH === */
+    .page-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* NAVBAR */
+    nav {
+      width: 100%;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      z-index: 20;
+      transition: 0.4s ease;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+    }
+
+    nav.scrolled {
+      background: #ffe0e8;
+      border-bottom: 2px solid #f7c3cf;
+      backdrop-filter: blur(0px);
+    }
+
+    nav h2 {
+      font-family: 'Playfair Display', serif;
+      color: #d67595;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul li {
+      position: relative;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #8b5d74;
+      font-size: 1rem;
+      padding: 0.4rem 0.6rem;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      background: #ffd3df;
+      color: #d86b9a;
+    }
+
+    /* DROPDOWN */
+    nav ul li .dropdown {
+      position: absolute;
+      top: 48px;
+      left: 0;
+      width: 160px;
+      background: #ffe8f1;
+      border-radius: 12px;
+      border: 1px solid #f7c3cf;
+      padding: 0.6rem 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: 0.35s ease;
+    }
+
+    nav ul li:hover .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    nav ul li .dropdown a {
+      display: block;
+      padding: 0.6rem 1rem;
+      color: #8b5d74;
+    }
+
+    /* HERO INTRO */
+    .hero-intro {
+      width: 100%;
+      padding: 8rem 2rem 3rem;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: 1s ease;
+    }
+
+    .hero-intro.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-content {
+      max-width: 820px;
+      margin: auto;
+    }
+
+    .hero-intro h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.3rem;
+      color: #d67595;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-intro p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #7a626b;
+      margin-bottom: 1.2rem;
+    }
+
+    /* ARTICLE SECTIONS */
+    .section {
+      width: 100%;
+      padding: 4rem 2rem;
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(60px);
+      transition: 1s ease;
+      max-width: 1080px;
+      margin: auto;
+    }
+
+    .section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section img {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    .text {
+      max-width: 600px;
+    }
+
+    .text h2 {
+      font-family: 'Playfair Display', serif;
+      color: #d67595;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .text p {
+      color: #7d6771;
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #ffe0e8;
+      color: #8b5d74;
+      margin-top: 3rem;
+    }
+
+    /* === MOBILE RESPONSIVE === */
+    @media (max-width: 768px) {
+      nav {
+        padding: 1rem 1.2rem;
+      }
+
+      .hero-intro {
+        padding: 7rem 1.2rem 2rem;
+      }
+
+      .section {
+        flex-direction: column;
+        text-align: center;
+        padding: 3rem 1.2rem;
+      }
+
+      .section img {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <h2>🐾 Dunia Kucing</h2>
+    <ul>
+      <li><a href="mainpage.html">Beranda</a></li>
+
+      <li class="menu-item">
+        <a href="jeniskucing.html">Jenis Kucing</a>
+      </li>
+
+      <li class="menu-item">
+        <a href="#">Artikel ▾</a>
+        <div class="dropdown">
+          <a href="perawatan.html">Perawatan</a>
+          <a href="makanan.html">Makanan</a>
+          <a href="kesehatan.html">Kesehatan</a>
+        </div>
+      </li>
+
+      <li><a href="About me.html">About me</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-wrap">
+
+    <!-- HERO INTRO -->
+    <section class="hero-intro">
+      <div class="hero-content">
+        <h1>Perhatikan Kesehatan Kucing</h1>
+        <p>
+          Merawat kucing bukan hanya memberi makan, tetapi memastikan mereka merasa aman,
+          sehat, bersih, dan bahagia setiap hari.
+        </p>
+        <p>
+          Dengan perawatan yang tepat, kucing bisa hidup panjang dan selalu membuat harimu ceria 🐾
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 1 -->
+    <section class="section">
+      <div class="text">
+        <h2>Pentingnya Merawat Kucing</h2>
+        <p>
+          Kucing membutuhkan perhatian seperti grooming, kebersihan, nutrisi, dan kenyamanan
+          agar tetap sehat dan bahagia.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="section">
+      <img src="gambar/seimbang.jpeg">
+      <div class="text">
+        <h2>1. Makanan Seimbang</h2>
+        <p>Kucing perlu nutrisi sesuai usia, berat badan, dan aktivitas hariannya.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="section">
+      <div class="text">
+        <h2>2. Menyisir Bulu</h2>
+        <p>Menyisir menjaga bulu tetap lembut dan mengurangi kerontokan.</p>
+      </div>
+      <img src="gambar/nyisir.jpg">
+    </section>
+
+    <!-- SECTION 4 -->
+    <section class="section">
+      <img src="gambar/kuping.jpg">
+      <div class="text">
+        <h2>3. Kebersihan Kuku & Telinga</h2>
+        <p>
+          Cegah infeksi dengan rutin memeriksa telinga dan memotong kuku yang terlalu panjang.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="text">
+        <h2>4. Kebersihan Lingkungan</h2>
+        <p>
+          Tempat tidur, wadah makan, dan litter box harus dibersihkan secara berkala.
+        </p>
+      </div>
+      <img src="gambar/kebersihan.avif">
+    </section>
+
+  </div>
+
+  <footer>© 2025 Dunia Kucing</footer>
+
+  <script>
+    /* NAVBAR SCROLL */
+    const navbar = document.getElementById("navbar");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 40) navbar.classList.add("scrolled");
+      else navbar.classList.remove("scrolled");
+    });
+
+    /* HERO EFFECT */
+    const heroIntro = document.querySelector('.hero-intro');
+    const introObs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) heroIntro.classList.add('show');
+      });
+    }, { threshold: 0.3 });
+    introObs.observe(heroIntro);
+
+    /* SECTION SCROLL EFFECT */
+    const sections = document.querySelectorAll('.section');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('show');
+      });
+    }, { threshold: 0.2 });
+    sections.forEach(sec => observer.observe(sec));
+  </script>
+
+</body>
+</html>

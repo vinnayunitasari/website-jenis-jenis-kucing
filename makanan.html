@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Makanan Kucing - Dunia Kucing Imut</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300;400&display=swap');
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family:'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #ffe8ef, #fff8f9);
+      color: #6e5b63;
+      scroll-behavior: smooth;
+    }
+
+    /* NAVBAR */
+    nav {
+      width: 100%;
+      padding: 1rem 2rem;
+      display:flex; justify-content:space-between; align-items:center;
+      position: fixed; top:0; z-index:20;
+      transition: 0.4s ease;
+      background: rgba(255,255,255,0.15); backdrop-filter: blur(12px);
+    }
+    nav.scrolled { background: #ffe0e8; border-bottom: 2px solid #f7c3cf; backdrop-filter: blur(0px); }
+    nav h2 { font-family:'Playfair Display', serif; color:#d67595; }
+    nav ul { list-style:none; display:flex; gap:2rem; align-items:center; }
+    nav ul li { position:relative; }
+    nav ul li a { text-decoration:none; color:#8b5d74; padding:0.4rem 0.6rem; border-radius:8px; transition:0.3s; }
+    nav ul li a:hover { background:#ffd3df; color:#d86b9a; }
+
+    nav ul li .dropdown {
+      position:absolute; top:48px; left:0; width:160px;
+      background:#ffe8f1; border-radius:12px; border:1px solid #f7c3cf;
+      padding:0.6rem 0; box-shadow:0 4px 12px rgba(0,0,0,0.1);
+      opacity:0; visibility:hidden; transform:translateY(10px); transition:0.35s ease;
+    }
+    nav ul li:hover .dropdown { opacity:1; visibility:visible; transform:translateY(0); }
+    nav ul li .dropdown a { display:block; padding:0.6rem 1rem; color:#8b5d74; }
+
+    /* PAGE HEADER */
+    header { padding:7rem 2rem 1rem; text-align:center; }
+    header h1 { font-family:'Playfair Display', serif; color:#d67595; font-size:2.4rem; }
+    header p {
+      max-width:900px;
+      margin:0.6rem auto;
+      color:#8b6a77;
+      text-align:justify;
+      text-justify:inter-word;
+      line-height:1.7;
+    }
+
+    /* CARDS LAYOUT */
+    .cards-wrap {
+      max-width:1200px;
+      margin: 2.5rem auto;
+      padding: 0 2rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.6rem;
+    }
+
+    @media(min-width:900px) {
+      .cards-wrap { grid-template-columns: 1fr 1fr; gap:2.2rem; }
+    }
+
+    .food-card {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+      background: rgba(255,255,255,0.8);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      overflow: hidden;
+      transform: translateY(30px);
+      opacity: 0;
+      transition: 0.8s ease;
+    }
+
+    .food-card.show { transform: translateY(0); opacity: 1; }
+
+    .food-card img {
+      width: 150px;
+      height: 150px;
+      border-radius: 14px;
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: inset 0 0 0 6px rgba(255,224,232,0.6);
+    }
+
+    .food-card .content { flex: 1; }
+
+    .food-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: #d67595;
+      margin-bottom: 0.6rem;
+    }
+
+    /* PARAGRAF MAKANAN – SUDAH RATA KANAN KIRI */
+    .food-card p {
+      color: #6e5b63;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      text-align: justify;
+      text-justify: inter-word;
+      width: 95%;
+    }
+
+    footer { text-align:center; padding:1rem; background:#ffe0e8; color:#8b5d74; margin-top:2rem; }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <h2><a href="mainpage.html"></a>🐾 Dunia Kucing</h2>
+    <ul>
+      <li><a href="mainpage.html">Beranda</a></li>
+
+      <li><a href="jeniskucing.html">Jenis Kucing</a></li>
+
+      <li class="menu-item">
+        <a href="#">Artikel ▾</a>
+        <div class="dropdown">
+          <a href="perawatan.html">Perawatan</a>
+          <a href="makanan.html">Makanan</a>
+          <a href="kesehatan.html">Kesehatan</a>
+        </div>
+      </li>
+
+      <li><a href="About me.html">About me</a></li>
+    </ul>
+  </nav>
+
+
+  <header>
+    <h1>Rekomendasi Makanan Kucing</h1>
+    <p>
+      Makanan kucing yang tepat berperan besar dalam kesehatan, energi, dan kualitas hidup si kecil berbulu. 
+      Setiap kucing memiliki kebutuhan nutrisi yang berbeda-beda tergantung usia, tingkat aktivitas, kondisi 
+      kesehatan, serta preferensi ras tertentu. Karena itu, penting untuk memilih makanan yang benar-benar 
+      sesuai agar kucingmu tetap aktif, sehat, dan bahagia setiap hari. Di bawah ini, kamu akan menemukan 
+      berbagai kategori rekomendasi makanan kucing mulai dari untuk kitten, dewasa, hingga kucing senior, 
+      serta pilihan khusus seperti makanan untuk bulu rontok, pencernaan sensitif, atau berat badan ideal. 
+      Semua kartu di bawah ini bisa kamu sesuaikan sendiri sesuai kebutuhan kucingmu.
+    </p>
+  </header>
+
+  <!-- CARDS GRID -->
+  <main class="cards-wrap">
+
+    <article class="food-card">
+      <img src="gambar/makanan basah.jpg" alt="Makanan Basah untuk Kitten">
+      <div class="content">
+        <h3>Makanan Basah untuk Kitten</h3>
+        <p>Tekstur lembut dan kadar air tinggi, cocok untuk anak kucing yang baru belajar makan. Membantu hidrasi dan mudah dicerna.</p>
+      </div>
+    </article>
+
+    <article class="food-card">
+      <img src="gambar/makanan kering.jpg" alt="Makanan Kering">
+      <div class="content">
+        <h3>Makanan Kering (Kibble)</h3>
+        <p>Makanan kering dengan nutrisi seimbang dan bentuk crunchy yang membantu menjaga kebersihan gigi kucing.</p>
+      </div>
+    </article>
+
+    <article class="food-card">
+      <img src="gambar/grain_free-1024x683.jpg" alt="Grain Free">
+      <div class="content">
+        <h3>Makanan Grain-Free</h3>
+        <p>Makanan bebas gandum untuk kucing yang memiliki sensitivitas pada pencernaan atau alergi terhadap biji-bijian.</p>
+      </div>
+    </article>
+
+    <article class="food-card">
+      <img src="gambar/high protein.jpg" alt="High Protein">
+      <div class="content">
+        <h3>Makanan High-Protein</h3>
+        <p>Formula tinggi protein dari sumber daging asli untuk mendukung energi, massa otot, dan gaya hidup aktif kucing.</p>
+      </div>
+    </article>
+
+  </main>
+
+  <footer>© 2025 Dunia Kucing</footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
+    });
+
+    const cards = document.querySelectorAll('.food-card');
+    const cardsObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    cards.forEach(card => cardsObserver.observe(card));
+  </script>
+</body>
+</html>
